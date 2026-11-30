@@ -2,3 +2,5 @@ connection.py
 login.py
 
 __pycache__/
+*.py[cod]
+*$py.class

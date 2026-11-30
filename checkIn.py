@@ -1,4 +1,4 @@
-import mysql.connector, os, time, sys, random
+import mysql.connector, os, time, sys, random, datetime
 from connection import conn
 from login import login
 
@@ -36,11 +36,11 @@ def Check_In():
             id = cursor.fetchone()
             id = id[0]
             id = str(id).strip()
-            cursor.execute("SELECT room_number FROM Bookings WHERE attendee_id = %s", (id,))
+            cursor.execute("SELECT room_number FROM Bookings WHERE attendee_id = %s AND date = %s", (id, datetime.date.today(),))
             roomNumber = cursor.fetchone()
             roomNumber = roomNumber[0]
             roomNumber = str(roomNumber).strip()
-            cursor.execute("SELECT event_name FROM Bookings WHERE attendee_id = %s", (id,))
+            cursor.execute("SELECT event_name FROM Bookings WHERE attendee_id = %s AND date = %s", (id, datetime.date.today(),))
             event = cursor.fetchone()
             event = event[0]
             event = str(event).strip()

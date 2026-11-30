@@ -22,10 +22,13 @@ record_exists = cursor.fetchone() is not None
 
 def Check_In():
     if record_exists:
-        cursor.execute("SELECT has_attended FROM Attendees WHERE booking_ref = %s", (referenceNumber,))
-        checkedIn = cursor.fetchone()
-        checkedIn = checkedIn[0]
-        checkedIn = str(checkedIn).strip()
+        try:
+            cursor.execute("SELECT has_attended FROM Attendees WHERE booking_ref = %s", (referenceNumber,))
+            checkedIn = cursor.fetchone()
+            checkedIn = checkedIn[0]
+            checkedIn = str(checkedIn).strip()
+        except:
+            print("Sorry, it seems like the booking reference you entered does not appear in our database, please try again with a valid reference number")
         if str(checkedIn) == "1":
             print("Sorry, you have already checked in for this event")
         else:

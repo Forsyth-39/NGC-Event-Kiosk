@@ -51,7 +51,6 @@ def Check_In():
                 print(f"Please go to room {roomNumber} for the event: {event}!") 
                 print(f"Your seat number is: {random.choice(seatNumbers)}")
                 sql = "UPDATE Attendees SET has_attended = %s WHERE has_attended = %s AND booking_ref = %s"
-                # Execute the update with parameters (prevents SQL injection)
                 cursor.execute(sql, (1, 0, referenceNumber))
                 conn.commit()
                 cursor.close()

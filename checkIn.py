@@ -60,7 +60,6 @@ def Check_In():
             else:
                 print("If you want to check in for a different event, please restart and enter a new booking reference!")
                 time.sleep(1)
-                exit()
     else:
         print("Sorry, the reference number you inputted cannot be found, you can try again or check if you have booked any events")
 

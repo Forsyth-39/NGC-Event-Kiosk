@@ -29,11 +29,23 @@ def Check_In():
         if str(checkedIn) == "1":
             print("Sorry, you have already checked in for this event")
         else:
+            cursor.execute("SELECT attendee_id FROM Attendees WHERE booking_ref = %s", (referenceNumber,))
+            id = cursor.fetchone()
+            id = id[0]
+            id = str(id).strip()
+            cursor.execute("SELECT room_number FROM Bookings WHERE attendee_id = %s", (id,))
+            roomNumber = cursor.fetchone()
+            roomNumber = roomNumber[0]
+            roomNumber = str(roomNumber).strip()
+            cursor.execute("SELECT event_name FROM Bookings WHERE attendee_id = %s", (id,))
+            event = cursor.fetchone()
+            event = event[0]
+            event = str(event).strip()
             print("Would you like to check in?(y/n)")
             attended = input("> ")
             if attended.lower() == "y":
                 print("You have checked in!")
-                print(f"Your seat number is: {random.choice(seatNumbers)}")
+                print(f"Please go to room {roomNumber} for the event: {event} and your seat number is: {random.choice(seatNumbers)}")
                 sql = "UPDATE Attendees SET has_attended = %s WHERE has_attended = %s AND booking_ref = %s"
                 # Execute the update with parameters (prevents SQL injection)
                 cursor.execute(sql, (1, 0, referenceNumber))

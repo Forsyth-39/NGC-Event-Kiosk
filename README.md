@@ -4,4 +4,4 @@
 ### What you need to run in
 * Raspberry Pi
 * Python
-* Access to the database storing all the user information
+* MySQL

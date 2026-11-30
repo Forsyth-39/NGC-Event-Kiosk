@@ -56,9 +56,11 @@ def Check_In():
                 cursor.close()
                 conn.close()
                 exit()
-            else:
+            elif attended.lower() == "n":
                 print("If you want to check in for a different event, please restart and enter a new booking reference!")
                 time.sleep(1)
+            else:
+                print("Invalid input, please enter either 'y' to say you are attending or 'n' to say you are not attending the event")
     else:
         print("Sorry, the reference number you inputted cannot be found, you can try again or check if you have booked any events")
 
